@@ -1,0 +1,30 @@
+# Testes automáticos a cada push na main e em todo pull request.
+# Nada aqui conecta no banco do ERP: as consultas são substituídas por mocks nos testes.
+name: testes
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  testes:
+    runs-on: windows-latest   # mesmo sistema da máquina que roda o executável
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements-erp-web.txt
+      - name: Dependências (as mesmas do executável)
+        run: python -m pip install -r requirements-erp-web.txt
+      - name: Testes
+        run: python -m unittest discover -s tests -t . -v

@@ -1,5 +1,7 @@
 # Calculadora de estadia
 
+[![testes](https://github.com/llousss/calculadora-estadia/actions/workflows/testes.yml/badge.svg)](https://github.com/llousss/calculadora-estadia/actions/workflows/testes.yml)
+
 Calcula a cobrança de estadia (tempo que o caminhão espera para carregar ou descarregar) a partir de um CT-e ou OST do ERP e gera a planilha de cobrança.
 
 > Cópia anonimizada de um sistema em produção numa transportadora: nomes, dados e endereços foram trocados; a lógica é a original.
@@ -64,6 +66,8 @@ python -m unittest discover -s tests -t . -v
 ```
 
 Cobrem: divisão em blocos e carência única, pernoite na fronteira das 22h e no início antes das 06h, combinação das opções de pernoite em CT-e e OST, o layout do Cliente A (fórmulas, valores com pernoite, alíquota da OST, nome do arquivo com muitas NFs), ordem de leitura da configuração, escolha do driver ODBC, mensagens de erro do banco sem credenciais, token de sessão e entrega na pasta da sessão remota.
+
+O GitHub Actions (`.github/workflows/testes.yml`) roda a suíte em `windows-latest` a cada push na `main` e em todo pull request, sem banco (as consultas são simuladas).
 
 ## Estrutura
 
